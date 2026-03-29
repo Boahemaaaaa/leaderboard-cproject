@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+
+char names[10][50];
+int scores[10];
+int totalPlayers = 0;
+
+void showLeaderboard() {
+    if (totalPlayers == 0) {
+        printf("No players yet!\n");
+        return;
+    }
+
+    printf("\n--- LEADERBOARD ---\n");
+    for (int i = 0; i < totalPlayers; i++) {
+        printf("%d. %s - %d points\n", i + 1, names[i], scores[i]);
+    }
+    printf("-------------------\n");
+}
+
+void addPlayer() {
+    if (totalPlayers == 10) {
+        printf("Leaderboard is full!\n");
+        return;
+    }
+
+    printf("Enter player name: ");
+    scanf("%s", names[totalPlayers]);
+
+    printf("Enter score: ");
+    scanf("%d", &scores[totalPlayers]);
+
+    totalPlayers++;
+    printf("Player added!\n");
+}
+
+int main() {
+    int choice;
+
+    printf("Welcome to the Leaderboard!\n");
+
+    while (1) {
+        printf("\n1. Add Player\n");
+        printf("2. Show Leaderboard\n");
+        printf("3. Exit\n");
+        printf("Choose: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            addPlayer();
+        } else if (choice == 2) {
+            showLeaderboard();
+        } else if (choice == 3) {
+            printf("Bye!\n");
+            break;
+        } else {
+            printf("Invalid choice!\n");
+        }
+
+    }
+    return 0;
+    }
+}
+
